@@ -1,0 +1,545 @@
+
+:root {
+  --bg-light: #f9f9fa;
+  --bg-dark: #1f1f23;
+  --primary: #0052cc;
+  --secondary: #6c757d;
+  --text-light: #222;
+  --text-dark: #eaeaea;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #2a2a2e;
+  --border-light: #e3e3e3;
+  --border-dark: #3a3a3f;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--card-bg-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px var(--shadow);
+  z-index: 100;
+}
+
+body.dark header {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.hamburger {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: var(--primary);
+  color: #fff;
+  padding: 2rem 1rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: 99;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar h2 {
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content */
+main {
+  padding: 6rem 2rem 2rem 2rem;
+  margin-left: 260px;
+  transition: margin 0.3s;
+}
+
+.content-section {
+  display: none;
+  margin-bottom: 2rem;
+}
+
+.content-section.active {
+  display: block;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg-light);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark .card {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.card h4 {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+/* Admin Info Cards */
+.admin-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.admin-card {
+  background: var(--card-bg-light);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+body.dark .admin-card {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+/* Notifications */
+.notification-box p {
+  padding: 0.75rem 1rem;
+  background: var(--bg-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 0.25rem;
+}
+
+body.dark .notification-box p {
+  background: #2e2e33;
+}
+
+/* Student Menu Dropdown */
+.student-entry {
+  position: relative;
+}
+
+.student-menu {
+  position: absolute;
+  right: 1rem;
+  top: calc(100% + 0.5rem);
+  background: var(--card-bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow);
+  padding: 0.5rem 0;
+  display: none;
+  z-index: 101;
+  transition: background 0.3s, border 0.3s;
+}
+
+body.dark .student-menu {
+  background: var(--card-bg-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.student-menu button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+body.dark .student-menu button {
+  color: var(--text-dark);
+}
+
+.student-menu button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.dark .student-menu button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: var(--card-bg-light);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+body.dark .modal-box {
+  background: var(--card-bg-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.modal-buttons button {
+  margin: 0.5rem;1
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-buttons button:first-child {
+  background: #d9534f;
+  color: #fff;
+}
+
+.modal-buttons button:last-child {
+  background: var(--secondary);
+  color: #fff;
+}
+:root {
+  --bg-light: #f9f9fa;
+  --bg-dark: #1f1f23;
+  --primary: #0052cc;
+  --secondary: #6c757d;
+  --text-light: #222;
+  --text-dark: #eaeaea;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #2a2a2e;
+  --border-light: #e3e3e3;
+  --border-dark: #3a3a3f;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--card-bg-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px var(--shadow);
+  z-index: 100;
+}
+
+body.dark header {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.hamburger {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: var(--primary);
+  color: #fff;
+  padding: 2rem 1rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: 99;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar h2 {
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content */
+main {
+  padding: 6rem 2rem 2rem 2rem;
+  margin-left: 260px;
+  transition: margin 0.3s;
+}
+
+.content-section {
+  display: none;
+  margin-bottom: 2rem;
+}
+
+.content-section.active {
+  display: block;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg-light);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark .card {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.card h4 {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+/* Admin Info Cards */
+.admin-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.admin-card {
+  background: var(--card-bg-light);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+body.dark .admin-card {
+  background: var(--card-bg-dark);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+/* Notifications */
+.notification-box p {
+  padding: 0.75rem 1rem;
+  background: var(--bg-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 0.25rem;
+}
+
+body.dark .notification-box p {
+  background: #2e2e33;
+}
+
+/* Student Menu Dropdown */
+.student-entry {
+  position: relative;
+}
+
+.student-menu {
+  position: absolute;
+  right: 1rem;
+  top: calc(100% + 0.5rem);
+  background: var(--card-bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow);
+  padding: 0.5rem 0;
+  display: none;
+  z-index: 101;
+  transition: background 0.3s, border 0.3s;
+}
+
+body.dark .student-menu {
+  background: var(--card-bg-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.student-menu button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+body.dark .student-menu button {
+  color: var(--text-dark);
+}
+
+.student-menu button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.dark .student-menu button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: var(--card-bg-light);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+body.dark .modal-box {
+  background: var(--card-bg-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.modal-buttons button {
+  margin: 0.5rem;1
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-buttons button:first-child {
+  background: #d9534f;
+  color: #fff;
+}
+
+.modal-buttons button:last-child {
+  background: var(--secondary);
+  color: #fff;
+}
